@@ -1,14 +1,10 @@
 [build]
-  # We add 'npx' before the command to ensure Netlify finds the local tsx tool
-  command = "npx tsx script/build.ts"
+  # The portfolio is a static single-page app: build only the client bundle.
+  command = "npm run build:client"
   publish = "dist/public"
 
-[functions]
-  directory = "server"
-  external_node_modules = ["lightningcss", "esbuild"]
-
-[build.processing.node_bundle]
-  ignored_node_modules = ["vite", "@replit/vite-plugin-cartographer"]
+[build.environment]
+  NODE_VERSION = "20"
 
 [[redirects]]
   from = "/*"

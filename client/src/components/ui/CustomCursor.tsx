@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useSpring, useMotionValue } from "framer-motion";
 
-export function CustomCursor() {
+function CursorInner() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const [angle, setAngle] = useState(0);
@@ -99,4 +99,17 @@ export function CustomCursor() {
       />
     </div>
   );
+}
+
+/** Original cursor, rendered only for mouse/trackpad users (not on touch screens). */
+export function CustomCursor() {
+  const [finePointer, setFinePointer] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFinePointer(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return finePointer ? <CursorInner /> : null;
 }

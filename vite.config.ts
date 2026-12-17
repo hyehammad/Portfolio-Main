@@ -8,7 +8,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
-  base: "/Portfolio-Main/",  // <-- important for GitHub Pages
+  // Netlify/Vercel serve from the domain root. The GitHub Pages workflow sets
+  // BASE_PATH=/Portfolio-Main/ because Pages serves from a sub-path.
+  base: process.env.BASE_PATH || "/",
   plugins: [
     react(),
     tailwindcss(),

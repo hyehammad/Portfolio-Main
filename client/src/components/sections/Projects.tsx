@@ -1,171 +1,135 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { projects, type Project, type ProjectCategory } from "@/data/profile";
+import { SectionHeading } from "./SectionHeading";
+import { ProjectGallery } from "./ProjectGallery";
+import { ProjectVisualFrame } from "./ProjectVisuals";
 
-interface Project {
-  id: number;
-  title: string;
-  code: string;
-  category: string;
-  desc: string;
-  mission: string;
-  tech: string[];
-  image: string;
-}
-
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "Project Alpha",
-    code: "ALPHA-SECURE",
-    category: "Security Systems",
-    desc: "Developing secure communication protocols for internal systems.",
-    mission: "Ensure zero-latency encrypted data transmission.",
-    tech: ["Python", "SQL", "Git"],
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop"
-  },
-  {
-    id: 2,
-    title: "Project Beta",
-    code: "BETA-INTEL",
-    category: "Data Analysis",
-    desc: "Interactive dashboard for real-time sales performance metrics.",
-    mission: "Transform raw sales data into actionable business intelligence.",
-    tech: ["MS Excel", "React", "D3.js"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop"
-  },
-  {
-    id: 3,
-    title: "Project Gamma",
-    code: "GAMMA-NINJA",
-    category: "Performance Optimization",
-    desc: "Automated workflow system for high-pressure team environments.",
-    mission: "Optimize team output through algorithmic scheduling.",
-    tech: ["JavaScript", "Node.js", "SQL"],
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop"
-  }
-];
+const filters: ("All" | ProjectCategory)[] = ["All", "Development", "Security"];
 
 export function Projects() {
-  const [hoveredId, setHoveredId] = useState<number | null>(null);
-
-  const interests = [
-    { title: "Digital Archaeology", desc: "Digging Up Hidden Internet Gems" },
-    { title: "Cold Calling Olympics", desc: "Beating Receptionists Like Pro" },
-    { title: "Mental Gymnastics", desc: "Thinking 5 Moves Ahead in Everything" }
-  ];
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-40 relative min-h-screen overflow-hidden px-8">
-      <div className="container mx-auto max-w-7xl">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="mb-20 text-center lg:text-left"
-        >
-          <span className="font-sans text-[10px] uppercase tracking-[0.5em] text-primary mb-4 block">Portfolio</span>
-          <h2 className="text-4xl md:text-6xl font-serif text-ivory">Projects</h2>
-        </motion.div>
-
-        <div className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-start gap-12 lg:gap-8 relative min-h-[600px] lg:h-[500px] mb-40">
-          {projects.map((project, index) => {
-            const isHovered = hoveredId === project.id;
-            const isAnyHovered = hoveredId !== null;
-            
-            return (
-              <motion.div
-                key={project.id}
-                onMouseEnter={() => setHoveredId(project.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                animate={{
-                  width: isHovered ? (window.innerWidth < 1024 ? "100%" : 800) : (window.innerWidth < 1024 ? "100%" : 60),
-                  height: isHovered ? 500 : (window.innerWidth < 1024 ? 120 : 400),
-                  rotate: isHovered ? 0 : (index % 2 === 0 ? 2 : -2),
-                  opacity: isAnyHovered && !isHovered ? 0.2 : 1,
-                  scale: isAnyHovered && !isHovered ? 0.95 : 1,
-                  zIndex: isHovered ? 50 : 1,
-                }}
-                transition={{ duration: 0.8, ease: [0.77, 0, 0.175, 1] }}
-                className={`
-                  project-slit relative cursor-pointer overflow-hidden border border-white/10 bg-noir/20 backdrop-blur-md
-                  ${!isHovered ? 'flex items-center justify-center' : ''}
-                `}
+    <section id="projects" className="section">
+      <div className="container mx-auto max-w-6xl">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <SectionHeading eyebrow="Selected Work" title="Projects" />
+          <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-2 -mt-6 md:mt-0 mb-10 md:mb-20">
+            {filters.map((f) => (
+              <button
+                key={f}
+                role="tab"
+                aria-selected={filter === f}
+                onClick={() => setFilter(f)}
+                className={`px-4 py-2 text-xs uppercase tracking-[0.2em] border transition-colors ${
+                  filter === f
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-white/10 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                }`}
               >
-                <AnimatePresence mode="wait">
-                  {!isHovered && (
-                    <motion.div 
-                      key="slit"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute inset-0 flex items-center justify-center"
-                    >
-                      <span 
-                        className="font-mono text-[12px] uppercase tracking-[0.6em] text-muted-foreground whitespace-nowrap"
-                        style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-                      >
-                        {project.code}
-                      </span>
-                    </motion.div>
-                  )}
-
-                  {isHovered && (
-                    <motion.div 
-                      key="dossier"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute inset-0 flex flex-col md:flex-row h-full w-full"
-                    >
-                      <div className="w-full md:w-1/2 h-full relative overflow-hidden">
-                        <img src={project.image} alt={project.title} className="w-full h-full object-cover opacity-40" />
-                        <div className="absolute inset-0 bg-gradient-to-r from-noir via-transparent to-transparent" />
-                      </div>
-                      <div className="flex-1 p-10 flex flex-col justify-center bg-noir/80">
-                        <span className="text-[10px] font-mono text-primary mb-4 uppercase tracking-[0.4em]">{project.category}</span>
-                        <h3 className="text-4xl font-serif text-ivory mb-6">{project.title}</h3>
-                        <p className="text-muted-foreground font-sans mb-8 leading-relaxed italic">"{project.mission}"</p>
-                        <div className="flex flex-wrap gap-2">
-                          {project.tech.map((t, i) => (
-                            <span key={i} className="text-[9px] font-mono border border-white/10 px-3 py-1 uppercase text-muted-foreground">{t}</span>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Interests Section */}
-        <div className="mt-40">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="mb-20 text-center"
-          >
-            <span className="font-sans text-[10px] uppercase tracking-[0.5em] text-primary mb-4 block">Passions</span>
-            <h2 className="text-5xl md:text-7xl font-serif text-ivory">Interests</h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {interests.map((interest, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.2 }}
-                className="p-10 border border-white/5 bg-white/[0.01] text-center group"
-              >
-                <h4 className="text-xl font-serif text-ivory mb-4 group-hover:text-primary transition-colors">{interest.title}</h4>
-                <div className="w-8 h-[1px] bg-primary/20 mx-auto mb-6 group-hover:w-16 transition-all" />
-                <p className="text-sm font-sans text-muted-foreground leading-relaxed italic">"{interest.desc}"</p>
-              </motion.div>
+                {f}
+              </button>
             ))}
           </div>
         </div>
+
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <AnimatePresence mode="popLayout">
+            {visible.map((p, i) => {
+              const featured = p.featured && filter === "All";
+              const media = p.images?.length ? (
+                <ProjectGallery images={p.images} title={p.title} />
+              ) : p.visual ? (
+                <ProjectVisualFrame visual={p.visual} />
+              ) : null;
+              // Alternate featured layouts: media left, then media right.
+              const flip = featured && i > 0;
+              return (
+                <motion.article
+                  layout
+                  key={p.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.45, delay: i * 0.05 }}
+                  className={featured ? "md:col-span-2" : ""}
+                >
+                  {/* inner wrapper: framer's inline transform on the article would cancel the CSS hover lift */}
+                  <div
+                    className={`card card-lift group h-full p-6 md:p-8 ${
+                      featured ? "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start" : "flex flex-col gap-7"
+                    }`}
+                  >
+                    {media && <div className={flip ? "lg:order-2" : ""}>{media}</div>}
+                    <ProjectBody p={p} />
+                  </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
+  );
+}
+
+function ProjectBody({ p }: { p: Project }) {
+  return (
+    <div className="flex flex-col h-full">
+      <div className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground mb-5">
+        {p.org}
+        {p.year && <span className="text-primary"> / {p.year}</span>}
+        {p.links?.some((l) => l.label !== "Source") && (
+          <span className="ml-3 inline-flex items-center gap-1.5 text-[#9fe870]">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#9fe870] opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#9fe870]" />
+            </span>
+            Live
+          </span>
+        )}
+      </div>
+
+      <h3 className="text-2xl md:text-3xl font-serif text-ivory group-hover:text-primary transition-colors">
+        {p.title}
+      </h3>
+      <p className="text-xs uppercase tracking-[0.2em] text-ivory/60 mt-2">{p.role}</p>
+      <p className="text-muted-foreground mt-4 leading-relaxed">{p.summary}</p>
+
+      <ul className="mt-5 space-y-2">
+        {p.highlights.map((h) => (
+          <li key={h} className="bullet text-sm text-muted-foreground/90 leading-relaxed">
+            {h}
+          </li>
+        ))}
+      </ul>
+
+      {p.links && (
+        <div className="mt-6 flex flex-wrap gap-3">
+          {p.links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-primary/40 bg-primary/10 px-3.5 py-2 text-xs uppercase tracking-[0.15em] text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+            >
+              {l.label} <ArrowUpRight size={14} />
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-auto pt-7 flex flex-wrap gap-2">
+        {p.tech.map((t) => (
+          <span key={t} className="tag">
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
