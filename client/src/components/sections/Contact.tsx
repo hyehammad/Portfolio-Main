@@ -1,119 +1,86 @@
-import { motion } from "framer-motion";
+import { useState, type ReactNode } from "react";
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { profile } from "@/data/profile";
+import { Reveal, SectionHeading } from "./SectionHeading";
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+
   return (
-    <section id="contact" className="py-40 relative min-h-screen flex items-center justify-center overflow-hidden px-8">
-      <div className="container mx-auto max-w-4xl relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <span className="font-sans text-[10px] uppercase tracking-[0.5em] text-primary mb-4 block">Get In Touch</span>
-          <h2 className="text-5xl md:text-7xl font-serif text-white uppercase tracking-tighter">Contact <span className="italic text-primary">Me</span></h2>
-        </motion.div>
+    <section id="contact" className="section">
+      <div className="container mx-auto max-w-4xl text-center">
+        <SectionHeading eyebrow="Get In Touch" title="Let's build" accent="something." align="center" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="relative bg-noir/40 border border-white/10 p-12 md:p-20 backdrop-blur-xl group"
-        >
-          <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-          
-          {/* Contact Options - Email Me and GitHub */}
-          <div className="space-y-8">
-            {/* Email Me Box */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300 }}
-              className="rounded-xl border border-white/10 bg-white/5 p-8 w-full transition-all duration-300 hover:border-primary/50 hover:bg-white/10"
-            >
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6 w-full">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-lg bg-primary/10 border border-primary/20">
-                    <i className="fas fa-envelope text-2xl text-primary"></i>
-                  </div>
-                  <div className="text-left">
-                    <h3 className="text-lg font-semibold text-white font-mono">Email Me</h3>
-                    <p className="text-sm text-muted-foreground font-sans">hamad.akram70@gmail.com</p>
-                  </div>
-                </div>
-              <motion.a
-  href="mailto:hamad.akram70@gmail.com?subject=Portfolio%20contact."
-  whileHover={{ scale: 1.05 }}
-  whileTap={{ scale: 0.95 }}
-  className="px-8 py-3 bg-primary text-black font-medium rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-2 whitespace-nowrap font-sans border border-primary/30 cursor-pointer"
->
-  <i className="fas fa-paper-plane"></i>
-  Send Email
-</motion.a>
-              </div>
-            </motion.div>
+        <Reveal>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto -mt-6 mb-12 leading-relaxed">
+            Open to new opportunities, collaborations and interesting problems in software engineering and
+            cybersecurity. The fastest way to reach me is email.
+          </p>
 
-            {/* GitHub Box */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300, delay: 0.1 }}
-              className="rounded-xl border border-white/10 bg-white/5 p-8 w-full transition-all duration-300 hover:border-primary/50 hover:bg-white/10"
-            >
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6 w-full">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-lg bg-primary/10 border border-primary/20">
-                    <i className="fab fa-github text-2xl text-primary"></i>
-                  </div>
-                  <div className="text-left">
-                    <h3 className="text-lg font-semibold text-white font-mono">GitHub Profile</h3>
-                    <a 
-                      href="https://github.com/hammadakram70/" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-sm text-primary hover:text-primary/80 transition-colors break-all font-sans"
-                    >
-                      https://github.com/hammadakram70/
-                    </a>
-                  </div>
-                </div>
-                <motion.a
-                  href="https://github.com/hammadakram70/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-3 bg-primary text-black font-medium rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-2 whitespace-nowrap font-sans border border-primary/30"
-                >
-                  <i className="fab fa-github"></i>
-                  Visit GitHub
-                </motion.a>
-              </div>
-            </motion.div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <a href={`mailto:${profile.email}?subject=Hello%20Hammad`} className="luxury-button w-64 sm:w-auto">
+              <Mail size={14} /> Send an Email
+            </a>
+            <button onClick={copyEmail} className="ghost-button w-64 sm:w-auto" aria-live="polite">
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              {copied ? "Copied!" : "Copy Address"}
+            </button>
           </div>
-        </motion.div>
-        
-        {/* Location, Email, Call - Moved outside the form box */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-20 pt-10 border-t border-white/5 grid grid-cols-1 md:grid-cols-3 gap-8 text-center"
-        >
-          <div>
-            <span className="block text-[9px] uppercase tracking-widest text-primary mb-2 font-mono">Location</span>
-            <p className="text-sm font-sans text-muted-foreground">Wapda Town Lahore, Punjab</p>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+            <ContactCard icon={<Mail size={18} />} label="Email" value={profile.email} href={`mailto:${profile.email}`} />
+            <ContactCard icon={<Phone size={18} />} label="Phone" value={profile.phone} href={profile.phoneHref} />
+            <ContactCard icon={<Linkedin size={18} />} label="LinkedIn" value="hammad-akram" href={profile.linkedin} external />
+            <ContactCard icon={<Github size={18} />} label="GitHub" value="hyehammad" href={profile.github} external />
           </div>
-          <div>
-            <span className="block text-[9px] uppercase tracking-widest text-primary mb-2 font-mono">Email</span>
-            <p className="text-sm font-sans text-muted-foreground">hamad.akram70@gmail.com</p>
-          </div>
-          <div>
-            <span className="block text-[9px] uppercase tracking-widest text-primary mb-2 font-mono">Call</span>
-            <p className="text-sm font-sans text-muted-foreground">+92 311 6251731</p>
-          </div>
-        </motion.div>
+          <p className="mt-10 inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin size={14} className="text-primary" /> {profile.location}
+          </p>
+        </Reveal>
       </div>
     </section>
+  );
+}
+
+function ContactCard({
+  icon,
+  label,
+  value,
+  href,
+  external,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="card card-lift group flex items-center gap-4 p-5"
+    >
+      <span className="grid place-items-center h-11 w-11 shrink-0 border border-primary/30 bg-primary/10 text-primary">
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-mono uppercase tracking-widest text-muted-foreground">{label}</span>
+        <span className="block text-ivory truncate group-hover:text-primary transition-colors">{value}</span>
+      </span>
+      <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+    </a>
   );
 }

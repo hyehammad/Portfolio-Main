@@ -1,26 +1,13 @@
-import { motion } from "framer-motion";
-import { ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
-interface LayoutProps {
-  children: ReactNode;
-}
-
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen w-full relative">
-      {/* Morphing Background Layer */}
-      <div className="morphing-bg" />
-      
-      {/* Matte Texture Layer */}
-      <div className="matte-texture" />
-
-      {/* Grain Overlay */}
-      <div className="grain-overlay" />
-      
-      {/* Content */}
-      <div className="relative z-10">
-        {children}
-      </div>
+      {/* Colour-morphing background (driven by --bg-color) */}
+      <div className="morphing-bg" aria-hidden />
+      {/* Static film grain — sits above the background but below content */}
+      <div className="grain-overlay" aria-hidden />
+      <div className="relative z-10">{children}</div>
     </div>
   );
 }

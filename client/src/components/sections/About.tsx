@@ -1,81 +1,51 @@
-import { motion } from "framer-motion";
+import { GraduationCap } from "lucide-react";
+import { about, education, stats } from "@/data/profile";
+import { Reveal, SectionHeading } from "./SectionHeading";
+import { CountUp } from "@/components/ui/Effects";
 
 export function About() {
-  const education = [
-    {
-      period: "07-2017 – 07-2019",
-      title: "Govt High School | Secondary School Certificate",
-      location: "Farooka, Pakistan",
-      highlights: [
-        "Cumulative GPA 1058/1100 (96%)",
-        "Ranked Second among all students in High school."
-      ]
-    },
-    {
-      period: "11-2019 – 11-2021",
-      title: "Punjab College Sahiwal | High School Certificate",
-      location: "Sahiwal, Pakistan",
-      highlights: [
-        "Cumulative GPA 1092/1100 (99%)",
-        "Ranked second in District."
-      ]
-    },
-    {
-      period: "Year-2024",
-      title: "English Proficiency Test | British Council",
-      location: "IELTS 6.5 Bands",
-      highlights: [
-        "Strong Language Proficiency",
-        "Mastering technical communication"
-      ]
-    }
-  ];
-
   return (
-    <section id="about" className="py-40 relative min-h-screen flex items-center overflow-hidden px-8">
+    <section id="about" className="section">
       <div className="container mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.5, ease: [0.77, 0, 0.175, 1] }}
-          >
-            <span className="font-sans text-[10px] uppercase tracking-[0.5em] text-primary mb-4 block">About Me</span>
-            <h2 className="text-5xl md:text-7xl font-serif text-ivory mb-12">Hammad <br/><span className="italic text-primary">Akram</span></h2>
-            
-            <div className="space-y-8 text-lg font-sans text-muted-foreground leading-relaxed">
-              <p>
-              I am a BSCS student at PUCIT with a clear goal of becoming a full-stack developer. I have prior hands-on exposure to web development and a strong foundation in programming.
-                I enjoy building practical solutions, learning modern technologies, and constantly refining my skills. I’m driven by curiosity and a desire to turn ideas into working software.
-              
-              </p>
-            </div>
-          </motion.div>
+        <SectionHeading eyebrow="About Me" title="Engineer by training," accent="defender by curiosity." />
 
-          <div className="space-y-12">
-            <span className="font-sans text-[10px] uppercase tracking-[0.5em] text-primary mb-4 block">Education</span>
-            {education.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.2, duration: 1 }}
-                className="group relative pl-8 border-l border-white/10 hover:border-primary/50 transition-colors"
-              >
-                <div className="absolute left-0 top-0 w-[2px] h-0 group-hover:h-full bg-primary transition-all duration-700" />
-                <span className="text-[10px] font-mono text-primary uppercase tracking-widest">{item.period}</span>
-                <h4 className="text-xl font-serif text-ivory mt-2 mb-1">{item.title}</h4>
-                <p className="text-sm font-sans text-primary/80 mb-4 italic">{item.location}</p>
-                <ul className="space-y-2">
-                  {item.highlights.map((h, j) => (
-                    <li key={j} className="text-sm font-sans text-muted-foreground/80 flex items-start gap-2">
-                      <span className="text-primary mt-1">•</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-14 lg:gap-20">
+          <div className="lg:col-span-3 space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+            {about.map((p, i) => (
+              <Reveal key={i} delay={i * 0.1}>
+                <p>{p}</p>
+              </Reveal>
             ))}
+
+            <Reveal delay={0.2} className="grid grid-cols-2 gap-px bg-white/5 border border-white/5 mt-10">
+              {stats.map((s) => (
+                <div key={s.label} className="group/stat bg-[var(--bg-color)] p-6 transition-colors duration-500 hover:bg-white/[0.04]">
+                  <div className="font-serif text-3xl md:text-4xl text-primary transition-transform duration-500 group-hover/stat:-translate-y-1">
+                    <CountUp value={s.value} />
+                  </div>
+                  <div className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">{s.label}</div>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-2">
+            <span className="eyebrow mb-8 flex items-center gap-2">
+              <GraduationCap size={14} /> Education
+            </span>
+            <ol className="space-y-10">
+              {education.map((item, i) => (
+                <Reveal key={item.school} delay={i * 0.12}>
+                  <li className="group relative pl-6 border-l border-white/10 hover:border-primary/60 transition-colors">
+                    <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-primary/60 bg-[var(--bg-color)] group-hover:bg-primary transition-colors" />
+                    <span className="text-[11px] font-mono text-primary uppercase tracking-widest">{item.period}</span>
+                    <h3 className="text-xl font-serif text-ivory mt-2">{item.school}</h3>
+                    <p className="text-sm text-ivory/70 mt-1">{item.degree}</p>
+                    <p className="text-sm text-muted-foreground mt-1">{item.detail}</p>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </div>
       </div>
